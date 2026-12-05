@@ -4,40 +4,428 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#090B10">
+  <meta name="theme-color" content="#030508">
   <title>Шиномонтаж на ул. Героя Советского Союза Усилова, 1А — Нижний Новгород</title>
   <meta name="description" content="Шиномонтаж легковых отечественных и импортных автомобилей на ул. Героя Советского Союза Усилова, 1А, корп. 1. Ежедневно 09:00–20:00. Цены уточняйте по телефону.">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --bg: #030508;
+      --text: #FFFFFF;
+      --muted: #94A3B8;
+      --sky: #38BDF8;
+      --violet: #A855F7;
+      --blue: #2563EB;
+      --live: #22C55E;
+      --accent: linear-gradient(90deg, var(--sky) 0%, #818CF8 55%, var(--violet) 100%);
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-strong: rgba(255, 255, 255, 0.07);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-soft: rgba(255, 255, 255, 0.07);
+      --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      --radius: 24px;
+      --font: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --wrap: 1120px;
+      --dock-h: 0px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.has-dock { --dock-h: 84px; padding-bottom: var(--dock-h); }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 8px; }
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- фон: свечение + частицы ---------- */
+    .sky { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+    .sky__glow { position: absolute; border-radius: 50%; filter: blur(80px); }
+    .sky__glow--top {
+      width: 120vw; height: 70vh; left: -10vw; top: -38vh;
+      background: radial-gradient(closest-side, rgba(56, 189, 248, 0.35), rgba(37, 99, 235, 0.12) 55%, transparent);
+    }
+    .sky__glow--center {
+      width: 80vw; height: 60vh; left: 10vw; top: 18vh;
+      background: radial-gradient(closest-side, rgba(56, 189, 248, 0.14), rgba(30, 64, 175, 0.06) 60%, transparent);
+    }
+    .sky__glow--side {
+      width: 50vw; height: 55vh; right: -18vw; top: 4vh;
+      background: radial-gradient(closest-side, rgba(168, 85, 247, 0.16), transparent);
+    }
+    #stars { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
+    /* ---------- стекло ---------- */
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      backdrop-filter: blur(24px) saturate(140%);
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- демо-плашки ---------- */
+    .demo-bar {
+      margin: 10px auto 0;
+      width: fit-content;
+      max-width: calc(100% - 24px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: center;
+      box-shadow: none;
+    }
+    .demo-bar--bottom { margin: 40px auto 24px; }
+
+    /* ---------- навбар-капсула ---------- */
+    .nav { position: sticky; top: 10px; z-index: 50; padding: 0 12px; margin-top: 10px; }
+    .nav__inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 8px 8px 14px;
+      border-radius: 999px;
+      background: rgba(8, 11, 18, 0.55);
+      border: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      backdrop-filter: blur(20px) saturate(150%);
+      box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.7);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; text-decoration: none; font-weight: 700; font-size: 15px; }
+    .brand__icon {
+      flex: none; width: 32px; height: 32px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      border: 1px solid var(--line);
+    }
+    .brand__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav__links { display: none; list-style: none; margin: 0; padding: 0; gap: 4px; }
+    .nav__links a {
+      display: block; padding: 8px 14px; border-radius: 999px;
+      text-decoration: none; font-size: 14px; font-weight: 500; color: #CBD5E1;
+      transition: color .2s, background .2s;
+    }
+    .nav__links a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+    /* ---------- кнопки ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 26px;
+      border-radius: 999px;
+      font: inherit; font-weight: 600; font-size: 16px;
+      text-decoration: none; color: #fff; cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .2s ease, box-shadow .25s ease, background .25s ease, border-color .25s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn--call {
+      background: linear-gradient(135deg, #38BDF8 0%, #1D8CF8 45%, var(--blue) 100%);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35) inset, 0 10px 30px -6px rgba(56, 189, 248, 0.55), 0 0 60px -10px rgba(37, 99, 235, 0.7);
+    }
+    .btn--call:hover { box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.5) inset, 0 12px 36px -6px rgba(56, 189, 248, 0.75), 0 0 80px -6px rgba(37, 99, 235, 0.85); transform: translateY(-1px); }
+    .btn--route, .btn--ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    .btn--route:hover, .btn--ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .btn--sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+    .btn--inline { margin-top: 20px; }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 56px 0 28px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin: 0 0 26px; padding: 7px 16px 7px 12px;
+      border-radius: 999px; font-size: 13px; font-weight: 500; color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    }
+    .badge__dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--live); box-shadow: 0 0 12px var(--live); }
+    .badge__dot::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      background: var(--live); animation: pulse 1.8s ease-out infinite;
+    }
+    @keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+
+    .hero__name {
+      margin: 0 auto; max-width: 15ch;
+      font-size: clamp(38px, 10.5vw, 92px);
+      line-height: 1.02; letter-spacing: -0.035em; font-weight: 800;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 45%, #B6BFCC 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-wrap: balance;
+    }
+    .accent, .hero__name .accent {
+      background: var(--accent);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero__tagline {
+      margin: 22px auto 0; max-width: 40ch;
+      font-size: clamp(16px, 4.2vw, 19px); color: var(--muted); text-wrap: pretty;
+    }
+    .hero__phone {
+      display: inline-block; margin-top: 28px;
+      font-size: clamp(28px, 8vw, 44px); font-weight: 700; letter-spacing: -0.02em;
+      text-decoration: none; white-space: nowrap;
+      transition: opacity .2s;
+    }
+    .hero__phone:hover { opacity: .85; }
+    .hero__note { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+    .actions { display: flex; flex-direction: column; gap: 12px; margin: 26px auto 0; max-width: 360px; }
+    .actions .btn { width: 100%; }
+
+    .stats {
+      display: grid; grid-template-columns: 1fr;
+      margin: 48px auto 0; max-width: 880px;
+      border-radius: var(--radius); overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    }
+    .stat { padding: 20px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .stat + .stat { border-top: 1px solid var(--line-soft); }
+    .stat__value { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .stat__value--text { font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+    .stat__value--place { font-size: 15px; font-weight: 500; color: #E2E8F0; max-width: 32ch; }
+    .stat__value .star { color: #FACC15; -webkit-text-fill-color: #FACC15; margin-left: 4px; }
+    .stat__label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+    /* ---------- секции ---------- */
+    .section { padding: 44px 0; scroll-margin-top: 90px; }
+    .section__head { text-align: center; margin-bottom: 26px; }
+    .eyebrow {
+      display: inline-block; margin-bottom: 14px; padding: 5px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: #BAE6FD; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    .section__title { margin: 0; font-size: clamp(28px, 7vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
+    .card { border-radius: var(--radius); padding: 22px; }
+
+    .price-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .price-list li {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 18px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line-soft);
+      transition: border-color .25s, background .25s, transform .25s;
+    }
+    .price-list li:hover { border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.05); transform: translateY(-2px); }
+    .price { flex: none; font-weight: 700; white-space: nowrap; background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .price--ask { font-weight: 500; font-size: 14px; background: none; color: var(--muted); white-space: normal; text-align: right; }
+    .hint { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+
+    .ask-price { text-align: center; }
+    .ask-price__title { margin: 0 0 18px; font-size: 20px; font-weight: 600; }
+    .tag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .tag-list li {
+      padding: 9px 16px; border-radius: 999px; font-size: 15px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+    }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 18px; border: 1px solid var(--line);
+      box-shadow: var(--shadow); cursor: zoom-in;
+      transition: transform .35s ease, border-color .3s;
+    }
+    .gallery img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    .gallery img:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    .gallery img:hover { transform: scale(1.015); border-color: rgba(56, 189, 248, 0.4); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(3, 5, 8, 0.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      cursor: zoom-out;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-height: 90vh; width: auto; border-radius: 18px; border: 1px solid var(--line); }
+
+    .rating { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 0 0 22px; }
+    .rating__value { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .rating__star { font-size: 30px; color: #FACC15; }
+    .rating__count { color: var(--muted); font-size: 15px; }
+    .praise { list-style: none; counter-reset: p; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .praise li {
+      counter-increment: p; position: relative;
+      padding: 20px 20px 20px 64px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line-soft);
+      font-size: 16px; line-height: 1.5;
+    }
+    .praise li::before {
+      content: counter(p, decimal-leading-zero);
+      position: absolute; left: 18px; top: 18px;
+      width: 32px; height: 32px; border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: 13px; font-weight: 700; color: #E0F2FE;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.3), rgba(168, 85, 247, 0.3));
+      border: 1px solid var(--line);
+    }
+    .praise-foot { text-align: center; }
+
+    .contacts { margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; }
+    .contacts dt { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 16px; }
+    .contacts dt:first-child { padding-top: 0; }
+    .contacts dd { margin: 6px 0 0; padding-bottom: 16px; border-bottom: 1px solid var(--line-soft); font-size: 17px; }
+    .contacts dd:last-of-type { border-bottom: 0; }
+    .contacts dd a { text-decoration: none; font-weight: 600; }
+    .contacts dd .hint { margin: 0; }
+    .contacts-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+
+    /* ---------- нижняя панель на телефоне ---------- */
+    .dock {
+      position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 60; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px;
+      padding: 8px; border-radius: 999px;
+      background: rgba(8, 11, 18, 0.7);
+    }
+    .dock .btn { min-height: 48px; padding: 0 14px; }
+
+    /* ---------- появление при скролле ---------- */
+    .js .reveal { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+    .js .reveal.is-in { opacity: 1; transform: none; filter: none; }
+    .js .reveal--d1 { transition-delay: .08s; }
+    .js .reveal--d2 { transition-delay: .16s; }
+    .js .reveal--d3 { transition-delay: .24s; }
+
+    /* ---------- планшет и десктоп ---------- */
+    @media (min-width: 640px) {
+      .actions { flex-direction: row; max-width: none; justify-content: center; }
+      .actions .btn { width: auto; }
+      .stats { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
+      .stat { padding: 24px 22px; }
+      .stat + .stat { border-top: 0; border-left: 1px solid var(--line-soft); }
+      .price-list { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+      .gallery img:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; }
+      .gallery img:last-child:nth-child(even) { grid-column: auto; aspect-ratio: 4 / 3; }
+      .gallery img:only-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; height: auto; }
+      .gallery:has(> img:nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+      .gallery:has(> img:nth-child(2):last-child) img { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3; height: auto; }
+      .contacts-actions { flex-direction: row; }
+      .card { padding: 32px; }
+    }
+    @media (min-width: 900px) {
+      body.has-dock { --dock-h: 0px; }
+      .dock { display: none; }
+      .nav__links { display: flex; }
+      .nav__inner { padding-left: 16px; }
+      .brand { flex: 0 1 auto; max-width: 300px; }
+      .nav__links { margin-left: auto; }
+      .hero { padding: 96px 0 40px; }
+      .stat__value:not(.stat__value--text) { font-size: 36px; }
+      .praise { grid-template-columns: repeat(3, 1fr); }
+      .praise li { padding: 70px 22px 22px; }
+      .contacts { grid-template-columns: 160px 1fr; }
+      .contacts dt, .contacts dt:first-child { padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
+      .contacts dd { margin: 0; padding: 16px 0; }
+      .contacts dt:last-of-type { border-bottom: 0; }
+      .section { padding: 64px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .badge__dot::after { animation: none; }
+      .js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      .btn, .price-list li, .gallery img { transition: none; }
+    }
+  </style>
 </head>
 <body class="has-dock">
 
-  <div class="ambient" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span></div>
+  <div class="sky" aria-hidden="true">
+    <span class="sky__glow sky__glow--top"></span>
+    <span class="sky__glow sky__glow--center"></span>
+    <span class="sky__glow sky__glow--side"></span>
+  </div>
+  <canvas id="stars" aria-hidden="true"></canvas>
 
   <div class="demo-bar glass" role="note">Демо-концепт, не официальный сайт, удалим по первой просьбе</div>
 
-  <header class="hero">
+  <nav class="nav" aria-label="Основная навигация">
+    <div class="nav__inner">
+      <a class="brand" href="#top">
+        <span class="brand__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21"/></svg>
+        </span>
+        <span class="brand__name">Шиномонтаж на ул. Героя Советского Союза Усилова</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#services">Услуги</a></li>
+        
+        
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <a class="btn btn--call btn--sm" href="tel:+79103915386">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        Позвонить
+      </a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
     <div class="wrap">
-      <div class="card glass reveal">
-        <p class="badge"><span class="badge__dot" aria-hidden="true"></span>Ежедневно 09:00–20:00</p>
-        <h1 class="hero__name">Шиномонтаж на ул. Героя Советского Союза Усилова</h1>
-        <p class="hero__tagline">Шиномонтаж для легковых авто, отечественных и иномарок. Цены уточняйте по телефону.</p>
-        <p class="hero__place">ул. Героя Советского Союза Усилова, 1А, корп. 1</p>
+      <p class="badge reveal"><span class="badge__dot" aria-hidden="true"></span>Ежедневно 09:00–20:00</p>
+      <h1 class="hero__name reveal reveal--d1" data-accent>Шиномонтаж на ул. Героя Советского Союза Усилова</h1>
+      <p class="hero__tagline reveal reveal--d2">Шиномонтаж для легковых авто, отечественных и иномарок. Цены уточняйте по телефону.</p>
+      <div class="reveal reveal--d2">
         <a class="hero__phone" href="tel:+79103915386">+7 (910) 391-53-86</a>
         <p class="hero__note">Второй номер: +7 (904) 063-36-87</p>
-        <div class="actions">
-          <a class="btn btn--call" href="tel:+79103915386">Позвонить</a>
-          <a class="btn btn--route" href="https://yandex.ru/maps/org/shinomontazh/131947765884/" target="_blank" rel="noopener">Маршрут</a>
+      </div>
+      <div class="actions reveal reveal--d3">
+        <a class="btn btn--call" href="tel:+79103915386">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Позвонить
+        </a>
+        <a class="btn btn--route" href="https://yandex.ru/maps/org/shinomontazh/131947765884/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Построить маршрут
+        </a>
+      </div>
+
+      <div class="stats glass reveal reveal--d3">
+        <div class="stat">
+          <span class="stat__value"><span class="accent">4,7</span><span class="star" aria-hidden="true">★</span></span>
+          <span class="stat__label">Рейтинг · 104 оценки</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value stat__value--text">Ежедневно 09:00–20:00</span>
+          <span class="stat__label">График работы</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value stat__value--text stat__value--place">ул. Героя Советского Союза Усилова, 1А, корп. 1</span>
+          <span class="stat__label">Где находимся</span>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="section" aria-labelledby="services-title">
+    <section class="section" id="services" aria-labelledby="services-title">
       <div class="wrap">
-        <div class="card glass reveal">
+        <div class="section__head reveal">
+          <span class="eyebrow">Услуги</span>
           <h2 class="section__title" id="services-title">Услуги и цены</h2>
+        </div>
+        <div class="card glass reveal reveal--d1">
           
           <div class="ask-price">
             <p class="ask-price__title">Уточняйте стоимость по телефону</p>
@@ -52,10 +440,13 @@
 
     
 
-    <section class="section" aria-labelledby="contacts-title">
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
       <div class="wrap">
-        <div class="card glass reveal">
-          <h2 class="section__title" id="contacts-title">Контакты</h2>
+        <div class="section__head reveal">
+          <span class="eyebrow">Контакты</span>
+          <h2 class="section__title" id="contacts-title">Приезжайте</h2>
+        </div>
+        <div class="card glass reveal reveal--d1">
           <dl class="contacts">
             <dt>Адрес</dt>
             <dd>ул. Героя Советского Союза Усилова, 1А, корп. 1, Нижний Новгород</dd>
@@ -64,7 +455,10 @@
             <dt>Телефон</dt>
             <dd><a href="tel:+79103915386">+7 (910) 391-53-86</a></dd>
           </dl>
-          <a class="btn btn--route" href="https://yandex.ru/maps/org/shinomontazh/131947765884/" target="_blank" rel="noopener">Построить маршрут</a>
+          <div class="contacts-actions">
+            <a class="btn btn--call" href="tel:+79103915386">Позвонить</a>
+            <a class="btn btn--route" href="https://yandex.ru/maps/org/shinomontazh/131947765884/" target="_blank" rel="noopener">Построить маршрут</a>
+          </div>
         </div>
       </div>
     </section>
@@ -77,6 +471,121 @@
     <a class="btn btn--route" href="https://yandex.ru/maps/org/shinomontazh/131947765884/" target="_blank" rel="noopener">Маршрут</a>
   </nav>
 
-  <script src="../assets/fx.js" defer></script>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Фото" hidden><img alt=""></div>
+
+  <script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Градиентный акцент в заголовке: всё после первого слова (или всё название, если слово одно)
+    var h = document.querySelector('[data-accent]');
+    if (h) {
+      var t = h.textContent.trim();
+      var i = t.indexOf(' ');
+      h.textContent = '';
+      if (i > 0) {
+        h.appendChild(document.createTextNode(t.slice(0, i + 1)));
+        var s = document.createElement('span');
+        s.className = 'accent';
+        s.textContent = t.slice(i + 1);
+        h.appendChild(s);
+      } else {
+        var a = document.createElement('span');
+        a.className = 'accent';
+        a.textContent = t;
+        h.appendChild(a);
+      }
+    }
+
+    // 2. Появление блоков при прокрутке
+    var items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    // 3. Просмотр фото
+    var lb = document.getElementById('lightbox');
+    var lbImg = lb && lb.querySelector('img');
+    document.querySelectorAll('.gallery img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        lb.hidden = false;
+        lb.classList.add('is-open');
+      });
+    });
+    function closeLb() { lb.classList.remove('is-open'); lb.hidden = true; }
+    if (lb) {
+      lb.addEventListener('click', closeLb);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+    }
+
+    // 4. Мерцающие частицы на canvas
+    var c = document.getElementById('stars');
+    if (!c || !c.getContext) return;
+    var ctx = c.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, stars = [];
+
+    function make() {
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(160, (W * H) / 9000));
+      stars = [];
+      for (var k = 0; k < n; k++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.1 + 0.25,
+          a: Math.random() * 0.6 + 0.2,
+          tw: Math.random() * 0.02 + 0.004,
+          ph: Math.random() * Math.PI * 2,
+          vy: -(Math.random() * 0.08 + 0.01),
+          blue: Math.random() < 0.25
+        });
+      }
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, W, H);
+      for (var k = 0; k < stars.length; k++) {
+        var p = stars[k];
+        var alpha = reduce ? p.a : p.a * (0.55 + 0.45 * Math.sin(p.ph + time * p.tw * 0.06));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.blue ? 'rgba(125,211,252,' + alpha + ')' : 'rgba(255,255,255,' + alpha + ')';
+        ctx.fill();
+        if (!reduce) {
+          p.y += p.vy;
+          if (p.y < -2) { p.y = H + 2; p.x = Math.random() * W; }
+        }
+      }
+    }
+
+    var raf = 0;
+    function loop(time) { draw(time); raf = requestAnimationFrame(loop); }
+
+    make();
+    if (reduce) { draw(0); } else { raf = requestAnimationFrame(loop); }
+
+    var rt = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { make(); if (reduce) draw(0); }, 150);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (reduce) return;
+      if (document.hidden) { cancelAnimationFrame(raf); } else { raf = requestAnimationFrame(loop); }
+    });
+  })();
+  </script>
 </body>
 </html>
