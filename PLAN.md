@@ -32,6 +32,6 @@
 
 ## Раунд 4 (30 новых точек, Яндекс Карты)
 - [x] В `data/businesses.json` добавлено 30 точек (всего 47), `content/*.json` написаны 3 `page-writer`, фактчек выполнен 3 `fact-checker`; мелкие домыслы в taglines (poyushcheva, shlepakov, element, liberti, moskovskoe-142) исправлены.
-- Сборка: `build.ps1` → 47 страниц в `dist/`. Деплой на GitHub Pages НЕ выполнен.
+- Сборка: `build.ps1` → 47 страниц в `dist/`. Деплой выполнен (main a32bb0f, ветка gh-pages).
 - Блок «За что хвалят» скрыт у всех 30 (в исходнике только проценты по категориям, не суть отзывов). Фото нет ни у одной.
 - Особые: krasnogorka-bor и master-shin-bor — город Бор; omega — посёлок Опытный; shlepakov — возможно, скорее магазин шин; у derevoobdelochnaya, tverskoy, master-shin-bor нет номера дома.
