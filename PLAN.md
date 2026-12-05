@@ -15,7 +15,7 @@
 - [x] Шаг 4: контент для остальных точек (`progress`, `studencheskaya`, `master-shin`, `trekshin`) создан субагентами `page-writer`.
 - [x] Шаг 5: фактчекинг всех 6 `content/*.json` выполнен (`fact-checker`); часы работы смягчены до «график уточняйте по телефону», домысел в `master-shin` исправлен.
   - Расхождения источников: `local_businesses.md` не содержит записи Протектора и не подтверждает часть пунктов «За что хвалят» (источник правды — `businesses.json`).
-- [ ] Шаг 6: Сборка статики в `dist/` — выполнена (`powershell -ExecutionPolicy Bypass -File build.ps1`, 17 страниц + индекс); деплой на GitHub Pages — не сделан.
+- [ ] Шаг 6: Сборка статики в `dist/` — выполнена (`powershell -ExecutionPolicy Bypass -File build.ps1`, 17 страниц + индекс); деплой выполнен: https://maksimmarinov216-hue.github.io/nn-shinomontazh-demo/ (репо `maksimmarinov216-hue/nn-shinomontazh-demo`, исходники в `main`, собранный `dist/` — в ветке `gh-pages`).
 
 ## Раунд 2 (11 новых точек)
 - [x] Добавлены в `data/businesses.json`: avers, golubeva, internatsionalnaya, kozitskogo, nakhimova, komsomolskoe, usilova, lesnaya, pioner, tereshkova, elitavto (прежние 6 не менялись).
