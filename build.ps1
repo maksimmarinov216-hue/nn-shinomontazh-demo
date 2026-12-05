@@ -166,8 +166,6 @@ foreach ($s in $Slugs) { if (-not ($targets | Where-Object { $_.slug -eq $s })) 
 
 if (Test-Path $Dist) { Remove-Item $Dist -Recurse -Force }
 New-Item -ItemType Directory -Path (Join-Path $Dist 'assets') -Force | Out-Null
-Copy-Item (Join-Path $Root 'template\styles.css') (Join-Path $Dist 'assets\styles.css')
-Copy-Item (Join-Path $Root 'template\fx.js') (Join-Path $Dist 'assets\fx.js')
 Write-Text (Join-Path $Dist '.nojekyll') ''
 
 $built = @()
@@ -198,14 +196,11 @@ $index = @"
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#090B10"><title>Демо-концепты</title>
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/styles.css"></head><body>
-<div class="ambient" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span></div>
+<style>:root{--bg:#030508;--text:#fff;--muted:#94A3B8;--sky:#38BDF8;--violet:#A855F7;--line:rgba(255,255,255,.12)}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 20% 0%,rgba(56,189,248,.18),transparent),radial-gradient(50% 40% at 90% 10%,rgba(168,85,247,.18),transparent),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.wrap{max-width:1120px;margin:0 auto;padding:16px}.glass{background:rgba(255,255,255,.04);border:1px solid var(--line);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-radius:24px}.demo-bar{padding:10px 16px;text-align:center;font-size:13px;color:var(--muted);border-radius:0}h1{margin:24px 0 4px;font-size:28px}.index-head p{margin:0 0 20px;color:var(--muted)}.demo-grid{list-style:none;margin:0;padding:0;display:grid;gap:12px}.demo-card{display:flex;flex-direction:column;gap:4px;padding:16px 18px;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}.demo-card:hover{transform:translateY(-2px);border-color:var(--sky)}.demo-card__name{font-weight:700}.demo-card__area{color:var(--muted);font-size:14px}@media(min-width:640px){.demo-grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:960px){.demo-grid{grid-template-columns:repeat(3,1fr)}h1{font-size:40px}}</style></head><body>
 <div class="demo-bar glass" role="note">$DemoText</div>
-<main class="wrap"><header class="index-head reveal"><h1>Демо-концепты</h1><p>Шиномонтажи Нижнего Новгорода · $($built.Count) стр.</p></header>
-<ul class="demo-grid reveal">$list</ul></main>
+<main class="wrap"><header class="index-head "><h1>Демо-концепты</h1><p>Шиномонтажи Нижнего Новгорода · $($built.Count) стр.</p></header>
+<ul class="demo-grid ">$list</ul></main>
 <div class="demo-bar demo-bar--bottom glass" role="note">$DemoText</div>
-<script src="assets/fx.js" defer></script>
 </body></html>
 "@
 Write-Text (Join-Path $Dist 'index.html') $index
