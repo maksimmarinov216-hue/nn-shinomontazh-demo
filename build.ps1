@@ -131,6 +131,7 @@ function Get-Vars($b, $c) {
         reviewsUrl = $reviewsUrl
         hasPrices = $hasPrices
         noPrices = (-not $hasPrices -and $services.Count -gt 0)
+        hasServices = ($services.Count -gt 0)
         servicesHtml = $servicesHtml
         hasPhotos = ($photos.Count -gt 0)
         galleryHtml = $galleryHtml
@@ -166,6 +167,7 @@ foreach ($s in $Slugs) { if (-not ($targets | Where-Object { $_.slug -eq $s })) 
 if (Test-Path $Dist) { Remove-Item $Dist -Recurse -Force }
 New-Item -ItemType Directory -Path (Join-Path $Dist 'assets') -Force | Out-Null
 Copy-Item (Join-Path $Root 'template\styles.css') (Join-Path $Dist 'assets\styles.css')
+Copy-Item (Join-Path $Root 'template\fx.js') (Join-Path $Dist 'assets\fx.js')
 Write-Text (Join-Path $Dist '.nojekyll') ''
 
 $built = @()
@@ -188,15 +190,22 @@ foreach ($b in $targets) {
 }
 
 # Служебная страница-оглавление для проверки (тоже noindex)
-$list = ($built | ForEach-Object { "<li><a href=`"$(Esc $_.slug)/`">$(Esc $_.name)</a></li>" }) -join ''
+$list = ($built | ForEach-Object {
+    $area = if ($_.area) { "<span class=`"demo-card__area`">$(Esc $_.area)</span>" } else { '' }
+    "<li><a class=`"demo-card glass`" href=`"$(Esc $_.slug)/`"><span class=`"demo-card__name`">$(Esc $_.name)</span>$area</a></li>"
+}) -join ''
 $index = @"
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Демо-концепты</title>
-<link rel="stylesheet" href="assets/styles.css"></head><body style="padding-bottom:0">
-<div class="demo-bar" role="note">$DemoText</div>
-<main class="section"><div class="wrap"><h1 class="section__title">Демо-концепты</h1><ul class="tag-list">$list</ul></div></main>
-<div class="demo-bar demo-bar--bottom" role="note">$DemoText</div>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#090B10"><title>Демо-концепты</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/styles.css"></head><body>
+<div class="ambient" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span></div>
+<div class="demo-bar glass" role="note">$DemoText</div>
+<main class="wrap"><header class="index-head reveal"><h1>Демо-концепты</h1><p>Шиномонтажи Нижнего Новгорода · $($built.Count) стр.</p></header>
+<ul class="demo-grid reveal">$list</ul></main>
+<div class="demo-bar demo-bar--bottom glass" role="note">$DemoText</div>
+<script src="assets/fx.js" defer></script>
 </body></html>
 "@
 Write-Text (Join-Path $Dist 'index.html') $index

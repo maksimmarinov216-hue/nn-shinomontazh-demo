@@ -100,6 +100,7 @@ function buildVars(b, c) {
     reviewsUrl,
     hasPrices,
     noPrices: !hasPrices && services.length > 0,
+    hasServices: services.length > 0,
     servicesHtml,
     hasPhotos: photos.length > 0,
     galleryHtml,
@@ -139,6 +140,7 @@ function main() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'template', 'styles.css'), path.join(DIST, 'assets', 'styles.css'));
+  fs.copyFileSync(path.join(ROOT, 'template', 'fx.js'), path.join(DIST, 'assets', 'fx.js'));
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
   const built = [];
@@ -160,14 +162,21 @@ function main() {
   }
 
   // Служебная страница-оглавление для проверки (тоже noindex)
-  const list = built.map((b) => `<li><a href="${esc(b.slug)}/">${esc(b.name)}</a></li>`).join('');
+  const list = built.map((b) => {
+    const area = b.area ? `<span class="demo-card__area">${esc(b.area)}</span>` : '';
+    return `<li><a class="demo-card glass" href="${esc(b.slug)}/"><span class="demo-card__name">${esc(b.name)}</span>${area}</a></li>`;
+  }).join('');
   fs.writeFileSync(path.join(DIST, 'index.html'), `<!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Демо-концепты</title>
-<link rel="stylesheet" href="assets/styles.css"></head><body style="padding-bottom:0">
-<div class="demo-bar" role="note">${DEMO_TEXT}</div>
-<main class="section"><div class="wrap"><h1 class="section__title">Демо-концепты</h1><ul class="tag-list">${list}</ul></div></main>
-<div class="demo-bar demo-bar--bottom" role="note">${DEMO_TEXT}</div>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#090B10"><title>Демо-концепты</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/styles.css"></head><body>
+<div class="ambient" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span></div>
+<div class="demo-bar glass" role="note">${DEMO_TEXT}</div>
+<main class="wrap"><header class="index-head reveal"><h1>Демо-концепты</h1><p>Шиномонтажи Нижнего Новгорода · ${built.length} стр.</p></header>
+<ul class="demo-grid reveal">${list}</ul></main>
+<div class="demo-bar demo-bar--bottom glass" role="note">${DEMO_TEXT}</div>
+<script src="assets/fx.js" defer></script>
 </body></html>`);
 
   console.log(`Готово: ${built.length} стр. → dist/`);

@@ -4,79 +4,94 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0d0d0d">
+  <meta name="theme-color" content="#090B10">
   <title>{{seoTitle}}</title>
   <meta name="description" content="{{seoDescription}}">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
-<body>
+<body class="has-dock">
 
-  <div class="demo-bar" role="note">Демо-концепт, не официальный сайт, удалим по первой просьбе</div>
+  <div class="ambient" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span></div>
+
+  <div class="demo-bar glass" role="note">Демо-концепт, не официальный сайт, удалим по первой просьбе</div>
 
   <header class="hero">
     <div class="wrap">
-      <!--IF hoursBadge--><p class="badge{{badgeClass}}">{{hoursBadge}}</p><!--ENDIF hoursBadge-->
-      <h1 class="hero__name">{{name}}</h1>
-      <p class="hero__tagline">{{tagline}}</p>
-      <p class="hero__place">{{place}}</p>
-      <a class="hero__phone" href="tel:{{phoneTel}}">{{phone}}</a>
-      <!--IF phoneNote--><p class="hero__note">{{phoneNote}}</p><!--ENDIF phoneNote-->
-      <div class="actions">
-        <a class="btn btn--call" href="tel:{{phoneTel}}">Позвонить</a>
-        <a class="btn btn--route" href="{{routeUrl}}" target="_blank" rel="noopener">Маршрут</a>
+      <div class="card glass reveal">
+        <!--IF hoursBadge--><p class="badge{{badgeClass}}"><span class="badge__dot" aria-hidden="true"></span>{{hoursBadge}}</p><!--ENDIF hoursBadge-->
+        <h1 class="hero__name">{{name}}</h1>
+        <p class="hero__tagline">{{tagline}}</p>
+        <p class="hero__place">{{place}}</p>
+        <a class="hero__phone" href="tel:{{phoneTel}}">{{phone}}</a>
+        <!--IF phoneNote--><p class="hero__note">{{phoneNote}}</p><!--ENDIF phoneNote-->
+        <div class="actions">
+          <a class="btn btn--call" href="tel:{{phoneTel}}">Позвонить</a>
+          <a class="btn btn--route" href="{{routeUrl}}" target="_blank" rel="noopener">Маршрут</a>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="section" aria-labelledby="services-title">
+    <!--IF hasServices--><section class="section" aria-labelledby="services-title">
       <div class="wrap">
-        <h2 class="section__title" id="services-title">Услуги и цены</h2>
-        <!--IF hasPrices--><ul class="price-list">{{{servicesHtml}}}</ul>
-        <p class="hint">Точную стоимость под ваши колёса уточняйте по телефону.</p><!--ENDIF hasPrices-->
-        <!--IF noPrices--><div class="ask-price">
-          <p class="ask-price__title">Уточняйте стоимость по телефону</p>
-          <ul class="tag-list">{{{servicesHtml}}}</ul>
-          <a class="btn btn--call btn--inline" href="tel:{{phoneTel}}">Позвонить</a>
-        </div><!--ENDIF noPrices-->
+        <div class="card glass reveal">
+          <h2 class="section__title" id="services-title">Услуги и цены</h2>
+          <!--IF hasPrices--><ul class="price-list">{{{servicesHtml}}}</ul>
+          <p class="hint">Точную стоимость под ваши колёса уточняйте по телефону.</p><!--ENDIF hasPrices-->
+          <!--IF noPrices--><div class="ask-price">
+            <p class="ask-price__title">Уточняйте стоимость по телефону</p>
+            <ul class="tag-list">{{{servicesHtml}}}</ul>
+            <a class="btn btn--call btn--inline" href="tel:{{phoneTel}}">Позвонить</a>
+          </div><!--ENDIF noPrices-->
+        </div>
       </div>
-    </section>
+    </section><!--ENDIF hasServices-->
 
     <!--IF hasPhotos--><section class="section" aria-labelledby="gallery-title">
-      <div class="wrap">
+      <div class="wrap reveal">
         <h2 class="section__title" id="gallery-title">Фото</h2>
       </div>
-      <div class="gallery">{{{galleryHtml}}}</div>
+      <div class="gallery reveal">{{{galleryHtml}}}</div>
     </section><!--ENDIF hasPhotos-->
 
     <!--IF hasPraise--><section class="section" aria-labelledby="praise-title">
       <div class="wrap">
-        <h2 class="section__title" id="praise-title">За что хвалят</h2>
-        <!--IF hasRating--><p class="rating"><span class="rating__value">{{ratingValue}}</span><span class="rating__star" aria-hidden="true">★</span><span class="rating__count">{{ratingCount}}<!--IF reviewsUrl--> на&nbsp;Яндекс&nbsp;Картах<!--ENDIF reviewsUrl--></span></p><!--ENDIF hasRating-->
-        <ol class="praise">{{{praiseHtml}}}</ol>
-        <!--IF reviewsUrl--><a class="btn btn--ghost" href="{{reviewsUrl}}" target="_blank" rel="noopener">Читать отзывы на Яндекс Картах</a><!--ENDIF reviewsUrl-->
+        <div class="card glass reveal">
+          <h2 class="section__title" id="praise-title">За что хвалят</h2>
+          <!--IF hasRating--><p class="rating"><span class="rating__value">{{ratingValue}}</span><span class="rating__star" aria-hidden="true">★</span><span class="rating__count">{{ratingCount}}<!--IF reviewsUrl--> на&nbsp;Яндекс&nbsp;Картах<!--ENDIF reviewsUrl--></span></p><!--ENDIF hasRating-->
+          <ol class="praise">{{{praiseHtml}}}</ol>
+          <!--IF reviewsUrl--><a class="btn btn--ghost" href="{{reviewsUrl}}" target="_blank" rel="noopener">Читать отзывы на Яндекс Картах</a><!--ENDIF reviewsUrl-->
+        </div>
       </div>
     </section><!--ENDIF hasPraise-->
 
-    <section class="section section--contacts" aria-labelledby="contacts-title">
+    <section class="section" aria-labelledby="contacts-title">
       <div class="wrap">
-        <h2 class="section__title" id="contacts-title">Контакты</h2>
-        <dl class="contacts">
-          <dt>Адрес</dt>
-          <dd>{{address}}</dd>
-          <dt>График</dt>
-          <dd>{{hoursText}}<!--IF hoursNote--><br><span class="hint">{{hoursNote}}</span><!--ENDIF hoursNote--></dd>
-          <dt>Телефон</dt>
-          <dd><a href="tel:{{phoneTel}}">{{phone}}</a></dd>
-        </dl>
-        <a class="btn btn--route" href="{{routeUrl}}" target="_blank" rel="noopener">Построить маршрут</a>
+        <div class="card glass reveal">
+          <h2 class="section__title" id="contacts-title">Контакты</h2>
+          <dl class="contacts">
+            <dt>Адрес</dt>
+            <dd>{{address}}</dd>
+            <dt>График</dt>
+            <dd>{{hoursText}}<!--IF hoursNote--><br><span class="hint">{{hoursNote}}</span><!--ENDIF hoursNote--></dd>
+            <dt>Телефон</dt>
+            <dd><a href="tel:{{phoneTel}}">{{phone}}</a></dd>
+          </dl>
+          <a class="btn btn--route" href="{{routeUrl}}" target="_blank" rel="noopener">Построить маршрут</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <div class="demo-bar demo-bar--bottom" role="note">Демо-концепт, не официальный сайт, удалим по первой просьбе</div>
+  <div class="demo-bar demo-bar--bottom glass" role="note">Демо-концепт, не официальный сайт, удалим по первой просьбе</div>
 
-  <a class="fab-call" href="tel:{{phoneTel}}" aria-label="Позвонить: {{phone}}">Позвонить</a>
+  <nav class="dock glass" aria-label="Быстрые действия">
+    <a class="btn btn--call" href="tel:{{phoneTel}}" aria-label="Позвонить: {{phone}}">Позвонить</a>
+    <a class="btn btn--route" href="{{routeUrl}}" target="_blank" rel="noopener">Маршрут</a>
+  </nav>
 
+  <script src="../assets/fx.js" defer></script>
 </body>
 </html>
